@@ -47,7 +47,7 @@ export default function Home() {
           <div className="space-y-6 text-lg leading-relaxed">
           <p>
             hi, i&rsquo;m a junior at columbia studying cs and applied math :) currently
-            a founding engineer at dedalus labs, where i spend most of my time building
+            a founding engineer at dedalus labs<a href="#fn1" className="text-xs align-super text-[var(--muted)] hover:text-[var(--foreground)] transition-colors no-underline">[1]</a>, where i spend most of my time building
             the infra for agents and thinking about what agi might look like.
           </p>
           <p>
@@ -75,6 +75,13 @@ export default function Home() {
             <a href="https://scholar.google.com/citations?user=t9Q_DMAAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)] transition-colors">google scholar</a>
           </p>
           </div>
+        </div>
+        <div id="fn1" className="mt-8 pt-4 border-t border-[var(--border)] text-sm text-[var(--muted)]">
+          <span className="align-super text-xs">[1]</span>{" "}
+          give your agent wings @{" "}
+          <a href="https://dedaluslabs.ai" target="_blank" rel="noopener noreferrer" className="underline underline-offset-3 hover:text-[var(--foreground)] transition-colors">
+            dedaluslabs.ai
+          </a>
         </div>
       </section>
 
