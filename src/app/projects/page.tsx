@@ -30,40 +30,36 @@ export default function ProjectsPage() {
 
       <div className="mt-10 grid gap-6">
         {PROJECTS.map((project) => (
-          <a
-            key={project.name}
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-          >
-            <div className="project-card">
-              <h2 className="font-serif text-xl font-bold">{project.name}</h2>
-              <p className="mt-2 text-[var(--muted)] leading-relaxed">
-                {project.description}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs px-2 py-1 border border-[var(--border)] text-[var(--muted)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-                {"paper" in project && project.paper && (
-                  <a
-                    href={project.paper}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs underline underline-offset-3 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors ml-2"
-                  >
-                    read the paper &rarr;
-                  </a>
-                )}
-              </div>
+          <div key={project.name} className="project-card">
+            <h2 className="font-serif text-xl font-bold">
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+                {project.name}
+              </a>
+            </h2>
+            <p className="mt-2 text-[var(--muted)] leading-relaxed">
+              {project.description}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs px-2 py-1 border border-[var(--border)] text-[var(--muted)]"
+                >
+                  {tag}
+                </span>
+              ))}
+              {"paper" in project && project.paper && (
+                <a
+                  href={project.paper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs underline underline-offset-3 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors ml-2"
+                >
+                  read the paper &rarr;
+                </a>
+              )}
             </div>
-          </a>
+          </div>
         ))}
       </div>
     </div>

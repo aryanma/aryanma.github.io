@@ -36,37 +36,45 @@ export default function Home() {
         <h2 className="font-serif text-3xl md:text-4xl font-bold leading-snug">
           About
         </h2>
-        <div className="mt-8 flex flex-col sm:flex-row gap-8 items-start">
-          <div className="space-y-6 text-lg leading-relaxed flex-1">
+        <div className="mt-8">
+          <Image
+            src="/me.jpg"
+            alt="Aryan Mahajan"
+            width={160}
+            height={240}
+            className="rounded-sm object-cover float-right ml-6 mb-4"
+          />
+          <div className="space-y-6 text-lg leading-relaxed">
           <p>
             hi, i&rsquo;m a junior at columbia studying cs and applied math :) currently
             a founding engineer at dedalus labs, where i spend most of my time building
             the infra for agents and thinking about what agi might look like.
           </p>
           <p>
-            this site is just me putting my raw thoughts out there &mdash; on products,
-            papers, and whatever else catches my attention.
+            i got curious early &mdash; started at 14 building battery management systems
+            at deuce drone, an autonomous delivery startup running test pilots with buffalo
+            wild wings in boston. through high school i did rl research at georgia tech, built
+            search ranking systems at adeptmind (backed by ulta beauty), designed a novel
+            interposer architecture for quantum device packaging at monark quantum foundry
+            (nsf-funded), and built a sentiment-driven eth trading bot.
           </p>
           <p>
+            in college i did crypto quant in south korea, built real-time anomaly detection
+            at session ai, and landed at dedalus. this site is just me putting my raw thoughts
+            out there &mdash; on products, papers, and whatever else catches my attention.
             when i&rsquo;m not coding i&rsquo;m probably playing tennis, messing around in
-            gran turismo or clash royale, scrolling reels, or listening to
-            the weeknd, don toliver, the mar&iacute;as, bruno mars, and travis scott.
-            also into fashion and working out.
+            gran turismo or clash royale, scrolling reels, or listening to the weeknd, don
+            toliver, the mar&iacute;as, bruno mars, and travis scott. also into fashion
+            and working out.
           </p>
           <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
             <a href="https://github.com/aryanma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)] transition-colors">github</a>
             <a href="https://x.com/itsaryanmahajan" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)] transition-colors">twitter</a>
             <a href="https://instagram.com/itsaryanmahajan" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)] transition-colors">instagram</a>
             <a href="https://linkedin.com/in/aryanma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)] transition-colors">linkedin</a>
+            <a href="https://scholar.google.com/citations?user=t9Q_DMAAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)] transition-colors">google scholar</a>
           </p>
           </div>
-          <Image
-            src="/me.jpg"
-            alt="Aryan Mahajan"
-            width={200}
-            height={300}
-            className="rounded-sm object-cover flex-shrink-0"
-          />
         </div>
       </section>
 
