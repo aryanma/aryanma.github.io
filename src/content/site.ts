@@ -121,14 +121,7 @@ export type Post = {
 
 /* Add an entry and it appears on /blog, in the home Writing section, in the
    command palette, and gets its own static route — all driven from here. */
-export const POSTS: Post[] = [
-  {
-    slug: "state-of-ai-agents",
-    title: "The State of AI Agents",
-    date: "February 2026",
-    content: "coming soon.",
-  },
-];
+export const POSTS: Post[] = [];
 
 /* ---------- machine view ---------- */
 
@@ -218,19 +211,5 @@ export function blogMarkdown() {
     ...(POSTS.length
       ? POSTS.map((p) => `- ${p.date} — [${p.title}](/blog/${p.slug})`)
       : ["nothing published yet."]),
-  ].join("\n");
-}
-
-export function postMarkdown(post: Post) {
-  return [
-    frontmatter({ name: NAME, doc: `blog/${post.slug}`, date: post.date }),
-    "",
-    `# ${post.title}`,
-    "",
-    post.content,
-    "",
-    "---",
-    "",
-    "[← blog](/blog)",
   ].join("\n");
 }
