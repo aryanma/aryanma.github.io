@@ -1,171 +1,420 @@
 @import "tailwindcss";
 
-:root {
+/* ── themes ───────────────────────────────────────────────────────────── */
+
+/* paper — flat cream, no texture */
+[data-theme="paper"] {
   --background: #f4f1ec;
-  --foreground: #1a1a1a;
-  --accent: #8a9a8a;
-  --border: #d4d0c8;
-  --muted: #6b6b6b;
+  --foreground: #1c1b19;
+  --muted: #6f6b64;
+  --border: #ddd8cf;
+  --font-body: var(--font-inter);
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='5.5' fill='none' stroke='%231c1b19' stroke-width='1.2'/%3E%3C/svg%3E") 9 9, default;
+  --cursor-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%231c1b19'/%3E%3C/svg%3E") 9 9, pointer;
+}
+
+/* ink — textured black */
+[data-theme="ink"] {
+  --background: #0b0b0a;
+  --foreground: #e7e4de;
+  --muted: #8b8882;
+  --border: #24241f;
+  --font-body: var(--font-inter);
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='5.5' fill='none' stroke='%23e7e4de' stroke-width='1.2'/%3E%3C/svg%3E") 9 9, default;
+  --cursor-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23e7e4de'/%3E%3C/svg%3E") 9 9, pointer;
+}
+
+/* machine — markdown source, mono, phosphor-neutral */
+[data-theme="machine"] {
+  --background: #000000;
+  --foreground: #c6cec8;
+  --muted: #656c67;
+  --border: #1b1f1c;
+  --font-body: var(--font-mono);
+  --md-url: #7f9c86;
+  /* crosshair with a center gap — reads as an instrument, not a pointer */
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 1.5v6M11 14.5v6M1.5 11h6M14.5 11h6' stroke='%237f9c86' stroke-width='1.2'/%3E%3C/svg%3E") 11 11, crosshair;
+  --cursor-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 1.5v6M11 14.5v6M1.5 11h6M14.5 11h6' stroke='%23c6cec8' stroke-width='1.2'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23c6cec8'/%3E%3C/svg%3E") 11 11, crosshair;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-serif: var(--font-playfair);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
   --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Georgia, serif;
-  overflow-x: hidden;
-}
-
-/* Ticker */
-.ticker-wrap {
-  width: 100%;
-  overflow: hidden;
-  background: linear-gradient(135deg, #2563eb, #3b82f6, #1d4ed8);
-  padding: 10px 0;
-  white-space: nowrap;
-}
-
-.ticker-track {
-  display: inline-flex;
-  animation: ticker-scroll 30s linear infinite;
-}
-
-.ticker-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes ticker-scroll {
-  0% {
-    transform: translateX(0);
+/* Element-level styles MUST live in @layer base. Unlayered CSS outranks every
+   @layer regardless of specificity, so a bare `hr {}` here would beat `.mt-5`
+   and a bare `a {}` would beat `text-[var(--muted)]`. */
+@layer base {
+  /* Reserve the scrollbar gutter so locking scroll for the palette doesn't
+     shift the layout on platforms without overlay scrollbars. */
+  html {
+    scrollbar-gutter: stable;
   }
-  100% {
-    transform: translateX(-50%);
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    cursor: var(--cursor);
+  }
+
+  [data-theme="machine"] body {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: var(--cursor-active);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--foreground) 18%, transparent);
+  }
+
+  /* Film grain over the dark theme only. Fixed so it doesn't scroll. */
+  [data-theme="ink"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      transition: background-color 0.2s, color 0.2s;
+    }
   }
 }
 
-.ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 6px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-weight: 500;
+/* ── view switching ───────────────────────────────────────────────────── */
+
+.machine-only {
+  display: none;
+}
+
+[data-theme="machine"] .human-only {
+  display: none;
+}
+
+[data-theme="machine"] .machine-only {
+  display: block;
+}
+
+/* ── layout ───────────────────────────────────────────────────────────── */
+
+/* One measure, shared by every page. */
+.wrap {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+[data-theme="machine"] .wrap {
+  max-width: 46rem;
+}
+
+/* Section labels — the only type size besides name and body */
+.label {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Live clock. Mono + tabular so ticking digits don't shift the layout. */
+.clock {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 13px;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  transition: background 0.2s;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
-.ticker-item:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
+/* ── links ────────────────────────────────────────────────────────────── */
 
-.ticker-symbol {
-  font-weight: 700;
-}
-
-.ticker-price {
-  opacity: 0.9;
-}
-
-.ticker-change {
-  font-weight: 600;
-  font-size: 12px;
-}
-
-.ticker-up {
-  color: #4ade80;
-}
-
-.ticker-down {
-  color: #f87171;
-}
-
-/* Game of Life canvas */
-#game-of-life-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Content layer */
-.content-layer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Editorial styles */
-.article-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 28px;
-  padding: 16px 0;
-}
-
-.article-links a {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 15px;
-  color: var(--foreground);
+.prose a,
+a.u {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: #999;
-  transition: text-decoration-color 0.2s;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+  transition: text-decoration-color 0.15s;
 }
 
-.article-links a:hover {
+.prose a:hover,
+a.u:hover {
   text-decoration-color: var(--foreground);
 }
 
-hr.editorial {
+/* ── page transition ──────────────────────────────────────────────────── */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Gated on reduced-motion: with no animation the content is simply there,
+   since the un-animated element has no opacity/transform of its own. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Mode swap (⌘K into or out of machine). Fade only, no rise — it's the same
+   page in a different representation, so nothing should move. The class is
+   applied by setTheme in lib/theme for the duration of the swap, which keeps this from
+   firing on first paint the way a bare `.human-only` rule would. */
+@keyframes view-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mode-swap .human-only,
+  .mode-swap .machine-only {
+    animation: view-fade 0.22s ease both;
+  }
+}
+
+/* ── nav tabs ─────────────────────────────────────────────────────────── */
+
+.tab {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.tab:hover {
+  color: var(--foreground);
+}
+
+.tab-active {
+  color: var(--foreground);
+}
+
+/* ── icon buttons ─────────────────────────────────────────────────────── */
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
   border: none;
-  border-top: 1px solid var(--border);
-  margin: 0;
+  background: none;
+  color: var(--muted);
+  transition: color 0.15s;
 }
 
-/* Blog post card */
-.blog-card {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--border);
-  transition: opacity 0.2s;
+.icon-btn:hover {
+  color: var(--foreground);
 }
 
-.blog-card:hover {
-  opacity: 0.8;
-}
+/* ── search bar ───────────────────────────────────────────────────────── */
 
-.blog-card:last-child {
-  border-bottom: none;
-}
-
-/* Project card */
-.project-card {
-  padding: 28px;
+/* A button dressed as an input: ⌘K left, magnifier right, like the palette it
+   opens. Wide enough to read as a field rather than a chip. */
+.searchbar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 8.5rem;
+  padding: 0.28rem 0.5rem 0.28rem 0.6rem;
   border: 1px solid var(--border);
-  background: rgba(244, 241, 236, 0.7);
-  backdrop-filter: blur(4px);
-  transition: border-color 0.2s;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  transition: border-color 0.15s, color 0.15s;
 }
 
-.project-card:hover {
-  border-color: #999;
+.searchbar:hover {
+  border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  color: var(--foreground);
 }
 
-/* Selection */
-::selection {
-  background: rgba(138, 154, 138, 0.3);
+.searchbar-keys {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ── command palette ──────────────────────────────────────────────────── */
+
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  /* Above the ink grain overlay, which sits at 50. */
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14vh 1.5rem 1.5rem;
+  background: color-mix(in srgb, #000 34%, transparent);
+  backdrop-filter: blur(3px);
+  animation: view-fade 0.13s ease both;
+}
+
+.palette {
+  width: 100%;
+  max-width: 32rem;
+  /* Set once here so the input, rows and hints all inherit one size. */
+  font-size: 13.5px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px -12px color-mix(in srgb, #000 45%, transparent);
+  animation: palette-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette-backdrop,
+  .palette {
+    animation: none;
+  }
+}
+
+.palette-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: none;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  outline: none;
+}
+
+.palette-input::placeholder {
+  color: var(--muted);
+}
+
+.palette-list {
+  overflow-y: auto;
+  padding: 0.25rem 0 0.4rem;
+}
+
+.palette-section {
+  padding: 0.5rem 0.9rem 0.22rem;
+}
+
+.palette-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.34rem 0.9rem;
+  border: none;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.palette-item.is-selected {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.palette-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-hint {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.palette-empty {
+  padding: 0.75rem 0.9rem;
+  color: var(--muted);
+}
+
+.palette-footer {
+  display: flex;
+  gap: 1.1rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* ── machine document ─────────────────────────────────────────────────── */
+
+.machine-doc {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.machine-doc .md-heading {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.machine-doc .md-quote,
+.machine-doc .md-punct {
+  color: var(--muted);
+}
+
+.machine-doc .md-url {
+  color: var(--md-url, var(--muted));
+}
+
+.machine-doc .md-link {
+  text-decoration: none;
+}
+
+.machine-doc .md-link:hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
 }

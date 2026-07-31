@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import GameOfLife from "@/components/GameOfLife";
 
 import Header from "@/components/Header";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-});
+import PageTransition from "@/components/PageTransition";
+import CommandPalette from "@/components/CommandPalette";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,17 +13,16 @@ const inter = Inter({
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   title: "Aryan Mahajan",
-  description: "Developer, writer, builder. Projects and unfiltered thoughts on AI.",
+  description: "Founding engineer at Dedalus Labs. Notes on agents, papers, and products.",
 };
 
 export default function RootLayout({
@@ -36,18 +31,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${playfair.variable} ${inter.variable} ${cormorant.variable} antialiased`}>
-        <GameOfLife />
-        <div className="content-layer min-h-screen flex flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <footer className="border-t border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-sm">
-            <div className="max-w-3xl mx-auto px-6 py-8 text-center text-sm text-[var(--muted)]">
-              <p>&copy; {new Date().getFullYear()} Aryan Mahajan</p>
-            </div>
-          </footer>
-        </div>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+        <Header />
+        <PageTransition>{children}</PageTransition>
+        <CommandPalette />
       </body>
     </html>
   );

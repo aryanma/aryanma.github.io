@@ -1,42 +1,31 @@
 import Link from "next/link";
 
-const POSTS = [
-  {
-    slug: "state-of-ai-agents",
-    title: "The State of AI Agents",
-    date: "February 2026",
-    excerpt:
-      "coming soon.",
-  },
-];
+import Machine from "@/components/Machine";
+import { blogMarkdown, POSTS } from "@/content/site";
 
 export default function BlogPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16">
-      <h1 className="font-serif text-4xl md:text-5xl font-bold tracking-tight">
-        Blog
-      </h1>
-      <p className="mt-3 text-[var(--muted)] text-lg">
-        Unfiltered thoughts on AI.
-      </p>
+    <>
+      <div className="human-only wrap prose pt-9 pb-24">
+        <h1 className="text-[24px] font-medium tracking-tight leading-tight">
+          Blog
+        </h1>
 
-      <hr className="editorial mt-8" />
-
-      <div className="mt-2">
-        {POSTS.map((post) => (
-          <Link key={post.slug} href={`/blog/${post.slug}`} className="block">
-            <article className="blog-card">
-              <p className="text-sm text-[var(--muted)]">{post.date}</p>
-              <h2 className="font-serif text-2xl font-bold mt-1">
-                {post.title}
-              </h2>
-              <p className="mt-2 text-[var(--muted)] leading-relaxed">
-                {post.excerpt}
-              </p>
-            </article>
-          </Link>
-        ))}
+        {POSTS.length === 0 ? (
+          <p className="mt-8 text-[var(--muted)]">nothing published yet.</p>
+        ) : (
+          <ul className="mt-10 space-y-3">
+            {POSTS.map((post) => (
+              <li key={post.slug} className="flex justify-between gap-4">
+                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                <span className="text-[var(--muted)] shrink-0">{post.date}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </div>
+
+      <Machine source={blogMarkdown()} />
+    </>
   );
 }

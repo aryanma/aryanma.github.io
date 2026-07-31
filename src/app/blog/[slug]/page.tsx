@@ -1,15 +1,10 @@
 import Link from "next/link";
 
-const POSTS: Record<string, { title: string; date: string; content: string }> = {
-  "state-of-ai-agents": {
-    title: "The State of AI Agents",
-    date: "February 2026",
-    content: "coming soon.",
-  },
-};
+import Machine from "@/components/Machine";
+import { POSTS, postMarkdown } from "@/content/site";
 
 export function generateStaticParams() {
-  return Object.keys(POSTS).map((slug) => ({ slug }));
+  return POSTS.map((post) => ({ slug: post.slug }));
 }
 
 export default async function BlogPost({
@@ -18,45 +13,41 @@ export default async function BlogPost({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = POSTS[slug];
+  const post = POSTS.find((p) => p.slug === slug);
 
   if (!post) {
     return (
-      <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-        <h1 className="font-serif text-4xl font-bold">Post not found</h1>
-        <Link
-          href="/blog"
-          className="inline-block mt-6 text-sm underline underline-offset-4 text-[var(--muted)] hover:text-[var(--foreground)]"
-        >
-          &larr; Back to blog
-        </Link>
+      <div className="wrap prose pt-9 pb-24">
+        <h1 className="text-[24px] font-medium tracking-tight">Post not found</h1>
+        <p className="mt-4">
+          <Link href="/blog">← blog</Link>
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16">
-      <Link
-        href="/blog"
-        className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors underline underline-offset-4"
-      >
-        &larr; Back to blog
-      </Link>
-
-      <article className="mt-10">
-        <h1 className="font-serif text-4xl md:text-5xl font-bold tracking-tight leading-tight">
+    <>
+      <article className="human-only wrap prose pt-9 pb-24">
+        <h1 className="text-[24px] font-medium tracking-tight leading-tight">
           {post.title}
         </h1>
-        <p className="mt-3 text-sm text-[var(--muted)]">{post.date}</p>
+        <p className="mt-2 text-[var(--muted)] text-[14px]">{post.date}</p>
 
-        <hr className="editorial mt-8" />
-
-        <div className="mt-10 space-y-6 text-lg leading-relaxed">
+        <div className="mt-10 space-y-5">
           {post.content.split("\n\n").map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
         </div>
+
+        <p className="mt-16">
+          <Link href="/blog" className="text-[var(--muted)]">
+            ← blog
+          </Link>
+        </p>
       </article>
-    </div>
+
+      <Machine source={postMarkdown(post)} />
+    </>
   );
 }

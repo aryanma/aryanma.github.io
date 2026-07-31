@@ -1,67 +1,39 @@
-const PROJECTS = [
-  {
-    name: "Wingman",
-    description:
-      "scaling capability quotient. built at dedalus labs.",
-    tags: ["TUI"],
-    link: "https://github.com/dedalus-labs/wingman",
-  },
-  {
-    name: "CoTran",
-    description:
-      "an llm-based code translator for whole-program translation, fine-tuned using feedback from compiler and symbolic execution. published at a conference.",
-    tags: ["ML", "NLP", "Research"],
-    link: "https://github.com/aryanma/CoTran",
-    paper: "https://arxiv.org/pdf/2306.06755",
-  },
-];
+import Machine from "@/components/Machine";
+import { PROJECTS, projectsMarkdown } from "@/content/site";
 
 export default function ProjectsPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16">
-      <h1 className="font-serif text-4xl md:text-5xl font-bold tracking-tight">
-        Projects
-      </h1>
-      <p className="mt-3 text-[var(--muted)] text-lg">
-        Things I&rsquo;ve built.
-      </p>
+    <>
+      <div className="human-only wrap prose pt-9 pb-24">
+        <h1 className="text-[24px] font-medium tracking-tight leading-tight">
+          Projects
+        </h1>
 
-      <hr className="editorial mt-8" />
-
-      <div className="mt-10 grid gap-6">
-        {PROJECTS.map((project) => (
-          <div key={project.name} className="project-card">
-            <h2 className="font-serif text-xl font-bold">
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+        <ul className="mt-10 space-y-9">
+          {PROJECTS.map((project) => (
+            <li key={project.name}>
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
                 {project.name}
               </a>
-            </h2>
-            <p className="mt-2 text-[var(--muted)] leading-relaxed">
-              {project.description}
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2 py-1 border border-[var(--border)] text-[var(--muted)]"
-                >
-                  {tag}
-                </span>
-              ))}
-              {"paper" in project && project.paper && (
-                <a
-                  href={project.paper}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs underline underline-offset-3 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors ml-2"
-                >
-                  read the paper &rarr;
-                </a>
+              <p className="mt-1 text-[var(--muted)]">{project.description}</p>
+              {project.paper && (
+                <p className="mt-1">
+                  <a
+                    href={project.paper}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--muted)]"
+                  >
+                    paper
+                  </a>
+                </p>
               )}
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+
+      <Machine source={projectsMarkdown()} />
+    </>
   );
 }
