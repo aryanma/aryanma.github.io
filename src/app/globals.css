@@ -70,6 +70,16 @@
     line-height: 1.75;
   }
 
+  /* The header is chrome, not content. Machine mode swaps the body font to
+     mono, which widens the nav enough to wrap the header onto a second row, so
+     pin the header to sans in every theme and keep its geometry identical. The
+     clock and the ⌘K hint set mono explicitly and are unaffected. */
+  header {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
   a,
   button,
   [role="button"] {
@@ -124,15 +134,13 @@
 
 /* ── layout ───────────────────────────────────────────────────────────── */
 
-/* One measure, shared by every page. */
+/* One measure, shared by every page and every theme. Machine mode must not
+   widen this: `.wrap` is also the header, so a per-theme override shifts the
+   clock, tabs and rule sideways on every mode swap. */
 .wrap {
   max-width: 38rem;
   margin-inline: auto;
   padding-inline: 1.5rem;
-}
-
-[data-theme="machine"] .wrap {
-  max-width: 46rem;
 }
 
 /* Section labels — the only type size besides name and body */

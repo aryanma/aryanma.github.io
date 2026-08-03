@@ -2,8 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 
-import { useTheme } from "@/lib/theme";
-
 /* One shared interval for the whole page, started on first subscribe and torn
    down when the last listener leaves. The DOM is the clock; React just reads it. */
 
@@ -32,12 +30,11 @@ function subscribe(onChange: () => void) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function format(ms: number, machine: boolean) {
+/* One format for every theme. A machine-mode variant that prefixed the date was
+   about 86px wider, which overflowed the header and wrapped it to a second row. */
+function format(ms: number) {
   const d = new Date(ms);
-  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-  if (!machine) return time;
-  const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  return `${date} ${time}`;
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
 export default function Clock() {
@@ -46,11 +43,10 @@ export default function Clock() {
     () => now,
     () => 0,
   );
-  const { theme } = useTheme();
 
   return (
     <time className="clock" suppressHydrationWarning>
-      {ms === 0 ? " " : format(ms, theme === "machine")}
+      {ms === 0 ? " " : format(ms)}
     </time>
   );
 }
