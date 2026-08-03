@@ -25,6 +25,8 @@ export type Role = {
   where: string;
   // When present, `where` renders as a link in both views.
   href?: string;
+  // Optional trailing link, for a writeup of the work itself.
+  extra?: { label: string; href: string };
 };
 
 // Fill in `year` and it renders as a left column in both views.
@@ -41,6 +43,7 @@ export const PREVIOUSLY: Role[] = [
     what: "quantum device packaging, nsf / white house-funded",
     where: "monark quantum foundry",
     href: "https://www.nsf.gov/news/white-house-office-science-technology-policy-us-national",
+    extra: { label: "whitepaper", href: "/interposer-whitepaper.pdf" },
   },
   {
     year: "",
@@ -133,7 +136,8 @@ function frontmatter(fields: Record<string, string>) {
 function role(entry: Role) {
   const prefix = entry.year ? `${entry.year}  ` : "";
   const where = entry.href ? `[${entry.where}](${entry.href})` : entry.where;
-  return `- ${prefix}${entry.what} · ${where}`;
+  const extra = entry.extra ? ` · [${entry.extra.label}](${entry.extra.href})` : "";
+  return `- ${prefix}${entry.what} · ${where}${extra}`;
 }
 
 export function homeMarkdown() {

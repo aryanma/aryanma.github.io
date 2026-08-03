@@ -48,6 +48,18 @@ export default function Home() {
                   ) : (
                     role.where
                   )}
+                  {role.extra && (
+                    <>
+                      {" · "}
+                      <a
+                        href={role.extra.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {role.extra.label}
+                      </a>
+                    </>
+                  )}
                 </span>
               </span>
             </li>
